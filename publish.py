@@ -35,6 +35,8 @@ ALIASES = {
     "Echo — LV Systolic Function": "Echo_LV_Function",
     "Blood Conservation & Coagulopathy": "Blood_Conservation",
     "TEE Artifacts and Pitfalls": "TEE_Artifacts_Pitfalls",
+    "Temporary Mechanical Circulatory Support (IABP, Impella, ECMO)": "Temporary_MCS",
+    "Durable LVAD": "Mechanical_Circulatory_Support",
 }
 
 def norm(t):

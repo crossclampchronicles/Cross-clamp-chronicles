@@ -39,16 +39,21 @@ STATUS_CHIP = {
 
 def esc(s): return html.escape(s, quote=True)
 
-def lecture_link(slug):
+CC = DATA.get("critical_care", {"intro": "", "groups": []})
+CC_SLUGS = {s for g in CC["groups"] for s in g["lectures"]}
+
+def lecture_link(slug, cross_tag=True):
     lec = DATA["lectures"][slug]
     title = esc(lec["title"])
     lecturer = lec.get("lecturer", "")
     by = f' <span class="by">{esc(lecturer)}</span>' if lecturer else ""
     yt = (lec.get("youtube") or "").strip()
     if yt:
+        cc = ('<a class="chip chip-cc" href="critical_care.html" title="Also in the Critical Care library">'
+              '+ Critical Care</a>') if (cross_tag and slug in CC_SLUGS) else ""
         return (f'<li class="lec live"><a href="{esc(yt)}" target="_blank" rel="noopener">'
                 f'<span class="play" aria-hidden="true">▶</span>{title}</a>{by}'
-                f'<span class="chip chip-live">Watch</span></li>')
+                f'<span class="chip chip-live">Watch</span>{cc}</li>')
     label, cls = STATUS_CHIP.get(lec.get("status","planned"), STATUS_CHIP["planned"])
     return (f'<li class="lec"><span class="lectitle">{title}</span>{by}'
             f'<span class="chip {cls}">{label}</span></li>')
@@ -59,12 +64,16 @@ n_sections   = len(DATA["sections"])
 n_topics     = sum(len(s["items"]) for s in DATA["sections"])
 n_recorded   = sum(1 for l in lectures.values() if l.get("status") == "recorded")
 n_live       = sum(1 for l in lectures.values() if (l.get("youtube") or "").strip())
+n_cc = sum(len(g["lectures"]) for g in CC["groups"])
+n_cc_live = sum(1 for s in CC_SLUGS if (lectures[s].get("youtube") or "").strip())
 
 # ----- "Now Streaming" thumbnail gallery -----
 THUMB_DIR = "thumbnails/"
 # Newest first — most recently added lectures lead the gallery and the homepage strip.
 # When you add a new video, move its slug to the top of this list.
 GALLERY_ORDER = [
+    # Sept 2026
+    "Temporary_MCS",
     # latest batch
     "Temporary_Epicardial_Pacemakers", "Pain_Management", "Acute_Aortic_Syndromes",
     "Mitral_Valvular_Heart_Disease", "Management_AV_Pathology", "Endocarditis_Infiltrative",
@@ -101,8 +110,9 @@ GALLERY_CSS = """<style>
 
 def gallery_html(limit=None, heading="Now Streaming",
                  sub="Lectures available to watch now — tap a card to play on YouTube.",
-                 more_link=None):
+                 more_link=None, only=None, more_label="Browse the full library"):
     order = GALLERY_ORDER + [k for k in lectures if k not in GALLERY_ORDER]
+    if only is not None: order = [k for k in order if k in only]
     seen, cards = set(), []
     for slug in order:
         lec = lectures.get(slug)
@@ -118,7 +128,7 @@ def gallery_html(limit=None, heading="Now Streaming",
             f'<div class="gmeta"><span class="gtitle">{esc(lec["title"])}</span>{by}</div></a>')
         if limit and len(cards) >= limit: break
     if not cards: return ""
-    more = f'<a class="gmore" href="{more_link}">Browse the full library &rarr;</a>' if more_link else ""
+    more = f'<a class="gmore" href="{more_link}">{esc(more_label)} &rarr;</a>' if more_link else ""
     return (GALLERY_CSS +
             f'<section class="gallery"><h2 class="gh">{esc(heading)}</h2>'
             f'<p class="gsub">{esc(sub)}</p>'
@@ -453,6 +463,8 @@ CSS = """
   .chip-soon{{color:var(--soon);background:var(--soon-bg);}}
   .chip-dev{{color:var(--dev);background:var(--dev-bg);}}
   .chip-plan{{color:var(--plan);background:var(--plan-bg);}}
+  a.chip-cc{{color:#9a3b3b;background:#f8e4e1;text-decoration:none;border-bottom:none;font-weight:700;}}
+  a.chip-cc:hover{{background:#f1d0cb;border-bottom:none;}}
 
   body.live-only .lec:not(.live){{display:none;}}
   body.live-only .item:not(:has(.lec.live)){{display:none;}}
@@ -503,13 +515,18 @@ CSS = CSS.replace("{{", "{").replace("}}", "}") + """
     text-shadow:0 1px 7px rgba(255,253,246,.95),0 0 3px rgba(255,253,246,.8);}
 
   /* ---------- doorways (landing) ---------- */
-  .doors{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:6px 0 8px;}
+  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:6px 0 8px;}
   .door{display:block;text-decoration:none;border-radius:20px;overflow:hidden;border:1px solid var(--rule);
     background:var(--paper);box-shadow:0 10px 26px rgba(120,100,60,.10);transition:transform .15s,box-shadow .15s;}
   .door:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(120,100,60,.16);}
   .door .art{height:118px;display:flex;align-items:center;justify-content:center;}
   .door.lib .art{background:linear-gradient(160deg,#efe2bd,#e3c878);}
   .door.pod .art{background:linear-gradient(160deg,#cfe7ee,#a9d6dd);}
+  .door.cc .art{background:linear-gradient(160deg,#f6ddd6,#e9b3a8);}
+  .cc-intro{display:flex;align-items:center;gap:18px;background:linear-gradient(160deg,#fbefe9,#f4dcd4);
+    border:1px solid var(--rule);border-radius:18px;padding:14px 20px;margin:6px 0 22px;}
+  .cc-intro svg{flex:none;width:64px;height:64px;}
+  .cc-intro p{margin:0;font-family:var(--serif);font-style:italic;color:#4a443a;font-size:16px;}
   .door .art svg{height:72px;width:72px;}
   .door .txt{padding:18px 20px 20px;}
   .door .txt h3{font-family:var(--serif);font-weight:600;font-size:21px;margin:0 0 6px;color:#2f2b24;}
@@ -602,6 +619,11 @@ ICON_BOOK = ('<svg viewBox="0 0 64 64" fill="#fffdf6" stroke="#a07f17" stroke-wi
              '<path d="M32 18 C38 14 48 14 53 16 V50 C48 48 38 48 32 52 Z"/>'
              '<path d="M17 26 h9 M17 33 h9 M38 26 h9 M38 33 h9" stroke="#c9a227" stroke-width="2" fill="none"/></svg>')
 
+ICON_CC = ('<svg viewBox="0 0 64 64" fill="none" stroke="#9a3b3b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'
+           '<rect x="8" y="12" width="48" height="34" rx="5" fill="#fffdf6"/>'
+           '<path d="M13 31 h9 l4 -9 l6 17 l5 -12 l3 4 h11" stroke="#c0392b"/>'
+           '<line x1="24" y1="52" x2="40" y2="52"/><line x1="32" y1="46" x2="32" y2="52"/></svg>')
+
 ICON_MIC = ('<svg viewBox="0 0 64 64" fill="none" stroke="#2f7d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
             '<rect x="24" y="10" width="16" height="28" rx="8" fill="#fffdf6"/>'
             '<path d="M18 30 a14 14 0 0 0 28 0"/><line x1="32" y1="44" x2="32" y2="54"/>'
@@ -614,6 +636,7 @@ def topnav(active):
     return ('<nav class="topnav"><a class="brand" href="index.html">' + ANCHOR_SVG + esc(BRAND) + '</a>'
             '<div class="links">' + lk("index.html", "Home", "home")
             + lk("lectures.html", "ABA Content Lecture Library", "lectures")
+            + lk("critical_care.html", "Critical Care", "cc")
             + lk("qbank.html", "Question Bank", "qbank")
             + lk("chronicles.html", "The Chronicles", "chronicles") + '</div></nav>')
 
@@ -730,6 +753,7 @@ landing_inner = f'''<header class="hero">
   <p class="welcome">Welcome aboard. Choose your heading — the teaching modules, or stories from the history of cardiac surgery &amp; anesthesia.</p>
   <div class="doors">
     <a class="door lib" href="lectures.html"><div class="art">{ICON_BOOK}</div><div class="txt"><h3>ABA Content Lecture Library</h3><p>Video modules covering the ABA Advanced Cardiac Anesthesiology content outline — built for fellows and anyone brushing up.</p><div class="go">Enter the library →</div><div class="meta">{n_live} available · {n_topics} topics</div></div></a>
+    <a class="door cc" href="critical_care.html"><div class="art">{ICON_CC}</div><div class="txt"><h3>Critical Care</h3><p>Shock, mechanical support, monitoring, and the post–cardiac surgery ICU — including lectures shared with the cardiac library.</p><div class="go">Enter the ICU →</div><div class="meta">{n_cc_live} available · {n_cc} lectures</div></div></a>
     <a class="door pod" href="chronicles.html"><div class="art">{ICON_MIC}</div><div class="txt"><h3>The Chronicles</h3><p>A history podcast &amp; archive — episodes, articles, and films on the people and breakthroughs behind modern cardiac care.</p><div class="go">Open the Chronicles →</div><div class="meta">{n_entries} entries &amp; growing</div></div></a>
   </div>
   {gallery_html(limit=4, heading="Latest Lectures", sub="Fresh video modules — tap to watch on YouTube.", more_link="lectures.html")}
@@ -752,6 +776,31 @@ lectures_inner = f'''<header class="banner">{SCENE}
   </div>
   <nav class="secnav" aria-label="Jump to section">{nav}</nav>
   {"".join(sections_html)}
+</div>'''
+
+cc_sections = []
+for i, g in enumerate(CC["groups"]):
+    lis = "".join(lecture_link(s, cross_tag=False) for s in g["lectures"])
+    cc_sections.append(
+        f'<section class="aba tint-{i%6}" id="cc-{i+1}">'
+        f'<h2><span class="letter">{i+1}</span>{esc(g["title"])}</h2>'
+        f'<p class="section-meta">{esc(g.get("meta",""))}</p>'
+        f'<div class="items"><div class="item"><ul class="lectures">{lis}</ul></div></div></section>')
+cc_inner = f'''<header class="banner">{SCENE}
+  <div class="banner-in"><h1>Critical Care<br>Library</h1><p class="sub">The cardiovascular ICU — shock, support, and recovery.</p></div>
+</header>
+<div class="stats">
+  <div class="stat"><span class="n">{len(CC["groups"])}</span><span class="l">Topic Areas</span></div>
+  <div class="stat"><span class="n">{n_cc}</span><span class="l">Lectures</span></div>
+  <div class="stat"><span class="n">{n_cc_live}</span><span class="l">Now Streaming</span></div>
+</div>
+<div class="body">
+  <div class="cc-intro">{ICON_CC}<p>{esc(CC.get("intro",""))}</p></div>
+  {gallery_html(only=CC_SLUGS, sub="Critical care lectures available now — tap a card to play on YouTube.")}
+  <div class="toolbar">
+    <label><input type="checkbox" id="liveOnly"> Show available lectures only</label>
+  </div>
+  {"".join(cc_sections)}
 </div>'''
 
 SCRIPT_LECTURES = """<script>
@@ -788,9 +837,13 @@ chron_inner = f'''<header class="banner">{SCENE}
 (HERE / "lectures.html").write_text(
     shell("ABA Content Lecture Library · " + BRAND, "Video lectures mapped to the ABA Advanced Cardiac Anesthesiology content outline.", lectures_inner, "lectures", SCRIPT_LECTURES),
     encoding="utf-8")
+(HERE / "critical_care.html").write_text(
+    shell("Critical Care · " + BRAND, "Critical care lectures for the cardiovascular ICU: shock, mechanical circulatory support, monitoring, and post-cardiac surgery care.", cc_inner, "cc", SCRIPT_LECTURES),
+    encoding="utf-8")
 (HERE / "chronicles.html").write_text(
     shell("The Chronicles · " + BRAND, POD.get("blurb", "A history podcast on cardiac surgery and anesthesia."), chron_inner, "chronicles"),
     encoding="utf-8")
 
-print("Wrote index.html, lectures.html, chronicles.html")
+print("Wrote index.html, lectures.html, critical_care.html, chronicles.html")
+print(f"critical care: groups={len(CC['groups'])} lectures={n_cc} streaming={n_cc_live}")
 print(f"lectures: sections={n_sections} topics={n_topics} recorded={n_recorded} streaming={n_live}; episodes={n_entries}")

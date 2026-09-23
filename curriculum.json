@@ -368,7 +368,7 @@
           "gap": false,
           "gap_note": "",
           "lectures": [
-            "IABP"
+            "Temporary_MCS"
           ]
         },
         {
@@ -378,7 +378,7 @@
           "gap": false,
           "gap_note": "",
           "lectures": [
-            "Mechanical_Circulatory_Support"
+            "Temporary_MCS"
           ]
         },
         {
@@ -398,7 +398,7 @@
           "gap": false,
           "gap_note": "",
           "lectures": [
-            "ECMO"
+            "Temporary_MCS"
           ]
         }
       ]
@@ -1001,7 +1001,8 @@
       "lecturer": "",
       "youtube": "https://youtu.be/Eci_GlWqBns",
       "status": "recorded",
-      "recording_file": "Blood Conservation resident lecture.mp4"
+      "recording_file": "Blood Conservation resident lecture.mp4",
+      "thumbnail": "blood_conservation.jpg"
     },
     "Basic_Intraoperative_Monitoring": {
       "slug": "Basic_Intraoperative_Monitoring",
@@ -1027,15 +1028,17 @@
       "lecturer": "",
       "youtube": "https://youtu.be/eVs34HtcfW8",
       "status": "recorded",
-      "recording_file": ""
+      "recording_file": "",
+      "thumbnail": "tee_artifacts.jpg"
     },
     "Comprehensive_TEE_Exam": {
       "slug": "Comprehensive_TEE_Exam",
       "title": "Comprehensive TEE Exam",
       "lecturer": "",
       "youtube": "https://youtu.be/f2YaWXqUmEo",
-      "status": "planned",
-      "recording_file": ""
+      "status": "recorded",
+      "recording_file": "",
+      "thumbnail": "comprehensive_tee.jpg"
     },
     "Mitral_Valve_Assessment_TEE": {
       "slug": "Mitral_Valve_Assessment_TEE",
@@ -1051,7 +1054,8 @@
       "lecturer": "",
       "youtube": "https://youtu.be/h_Ie6racDqU",
       "status": "recorded",
-      "recording_file": ""
+      "recording_file": "",
+      "thumbnail": "aortic_valve_tee.jpg"
     },
     "Tricuspid_Pulmonic_TEE": {
       "slug": "Tricuspid_Pulmonic_TEE",
@@ -1135,25 +1139,18 @@
       "status": "planned",
       "recording_file": ""
     },
-    "IABP": {
-      "slug": "IABP",
-      "title": "IABP",
+    "Temporary_MCS": {
+      "slug": "Temporary_MCS",
+      "title": "Temporary Mechanical Circulatory Support: IABP, Impella & ECMO",
       "lecturer": "",
-      "youtube": "",
-      "status": "planned",
-      "recording_file": ""
+      "youtube": "https://youtu.be/z71lWlyMm8U",
+      "status": "recorded",
+      "recording_file": "",
+      "thumbnail": "temporary_mcs.jpg"
     },
     "Mechanical_Circulatory_Support": {
       "slug": "Mechanical_Circulatory_Support",
-      "title": "Mechanical Circulatory Support (overview)",
-      "lecturer": "",
-      "youtube": "",
-      "status": "planned",
-      "recording_file": ""
-    },
-    "ECMO": {
-      "slug": "ECMO",
-      "title": "ECMO",
+      "title": "Durable LVAD",
       "lecturer": "",
       "youtube": "",
       "status": "planned",
@@ -1472,5 +1469,53 @@
       "recording_file": "",
       "thumbnail": "epicardial_pacing.jpg"
     }
+  },
+  "critical_care": {
+    "intro": "Lectures for the cardiovascular ICU — shock, mechanical support, monitoring, and the post–cardiac surgery patient. Many are shared with the ABA cardiac library; they live in both places.",
+    "groups": [
+      {
+        "title": "Shock, Resuscitation & Mechanical Support",
+        "meta": "Vasoactive therapy, volume, and temporary circulatory support.",
+        "lectures": [
+          "Temporary_MCS",
+          "Hemodynamic_Medications",
+          "Fluid_Responsiveness",
+          "Right_Heart_Failure",
+          "PE_Management_POCUS",
+          "Tamponade"
+        ]
+      },
+      {
+        "title": "Hemodynamic Monitoring & Bedside Echo",
+        "meta": "PA catheter, pulse-contour monitoring, and focused RV assessment.",
+        "lectures": [
+          "Advanced_Monitoring_Hypotension_Prediction",
+          "Hemodynamic_Calculations",
+          "RHC_LHC_CO_Calculation",
+          "Echo_RV_Function_PulmHTN"
+        ]
+      },
+      {
+        "title": "The Post–Cardiac Surgery ICU",
+        "meta": "Pacing, bleeding, anticoagulation, and analgesia after the OR.",
+        "lectures": [
+          "Postop_ICU_Care",
+          "Temporary_Epicardial_Pacemakers",
+          "Coagulation_Monitoring",
+          "Blood_Conservation",
+          "Pain_Management",
+          "Early_Postop_HTx"
+        ]
+      },
+      {
+        "title": "Pulmonary & Neurologic Critical Care",
+        "meta": "Ventilation, ARDS/TRALI, delirium, and brain protection.",
+        "lectures": [
+          "Postop_Care_Vent_TRALI_ARDS",
+          "Delirium_POCD",
+          "Neurophysiologic_Monitoring"
+        ]
+      }
+    ]
   }
 }
