@@ -176,6 +176,7 @@
           "gap": false,
           "gap_note": "",
           "lectures": [
+            "Ultrasound_Physics_TEE",
             "TEE_Artifacts_Pitfalls",
             "Comprehensive_TEE_Exam",
             "Echo_LV_Function",
@@ -192,6 +193,7 @@
             "Mitral_Valve_Assessment_TEE",
             "Aortic_Valve_TEE",
             "Tricuspid_Pulmonic_TEE",
+            "Pulmonic_Valve_TEE",
             "3D_MV_LV_Assessment"
           ]
         },
@@ -628,7 +630,7 @@
           "gap": false,
           "gap_note": "",
           "lectures": [
-            "Tricuspid_Pulmonic_TEE"
+            "Pulmonic_Valve_TEE"
           ]
         },
         {
@@ -666,7 +668,8 @@
           "gap": false,
           "gap_note": "",
           "lectures": [
-            "Acute_Aortic_Syndromes"
+            "Acute_Aortic_Syndromes",
+            "Aortic_Dissection_Additional"
           ]
         },
         {
@@ -1031,6 +1034,15 @@
       "recording_file": "",
       "thumbnail": "tee_artifacts.jpg"
     },
+    "Ultrasound_Physics_TEE": {
+      "slug": "Ultrasound_Physics_TEE",
+      "title": "Ultrasound Physics for TEE",
+      "lecturer": "",
+      "youtube": "https://youtu.be/SigqiWtPc6c",
+      "status": "recorded",
+      "recording_file": "Ultrasound_Physics_TEE.mp4",
+      "thumbnail": "ultrasound_physics_tee.jpg"
+    },
     "Comprehensive_TEE_Exam": {
       "slug": "Comprehensive_TEE_Exam",
       "title": "Comprehensive TEE Exam",
@@ -1059,11 +1071,20 @@
     },
     "Tricuspid_Pulmonic_TEE": {
       "slug": "Tricuspid_Pulmonic_TEE",
-      "title": "Tricuspid & Pulmonic Valvular Heart Disease TEE",
+      "title": "Tricuspid Valve TEE",
       "lecturer": "",
       "youtube": "",
+      "status": "in_progress",
+      "recording_file": ""
+    },
+    "Pulmonic_Valve_TEE": {
+      "slug": "Pulmonic_Valve_TEE",
+      "title": "Pulmonic Valve TEE",
+      "lecturer": "",
+      "youtube": "https://youtu.be/_l9WJWfrwLw",
       "status": "recorded",
-      "recording_file": "Pulmonic valve disease Resident lecture.mp4"
+      "recording_file": "Pulmonic_Valve_TEE.mp4",
+      "thumbnail": "pulmonic_valve_tee.jpg"
     },
     "3D_MV_LV_Assessment": {
       "slug": "3D_MV_LV_Assessment",
@@ -1312,6 +1333,15 @@
       "recording_file": "Acute_Aortic_Syndromes.mp4",
       "thumbnail": "aortic_syndromes.jpg"
     },
+    "Aortic_Dissection_Additional": {
+      "slug": "Aortic_Dissection_Additional",
+      "title": "Aortic Dissection (Additional Lecture)",
+      "lecturer": "",
+      "youtube": "https://youtu.be/HWJitoW3W-A",
+      "status": "recorded",
+      "recording_file": "",
+      "thumbnail": ""
+    },
     "Thoracic_Vascular_Disease": {
       "slug": "Thoracic_Vascular_Disease",
       "title": "Thoracic Vascular Disease — Aneurysm",
@@ -1514,6 +1544,204 @@
           "Postop_Care_Vent_TRALI_ARDS",
           "Delirium_POCD",
           "Neurophysiologic_Monitoring"
+        ]
+      }
+    ]
+  },
+  "tee": {
+    "intro": "Transesophageal echocardiography from the physics up: the comprehensive exam, artifacts, ventricular function, and a valve-by-valve series. Many of these are shared with the ABA cardiac library; they live in both places.",
+    "groups": [
+      {
+        "title": "Foundations: Physics & the Exam",
+        "meta": "How the image is made, the standard views, and the artifacts that fool us.",
+        "lectures": [
+          "Ultrasound_Physics_TEE",
+          "Comprehensive_TEE_Exam",
+          "TEE_Artifacts_Pitfalls"
+        ]
+      },
+      {
+        "title": "Ventricular Function",
+        "meta": "LV and RV systolic function, diastology, and strain.",
+        "lectures": [
+          "Echo_LV_Function",
+          "Echo_RV_Function_PulmHTN",
+          "Diastology_Restrictive",
+          "Strain_Imaging"
+        ]
+      },
+      {
+        "title": "The Valves",
+        "meta": "A valve-by-valve TEE series, plus 3D.",
+        "lectures": [
+          "Aortic_Valve_TEE",
+          "Mitral_Valve_Assessment_TEE",
+          "Tricuspid_Pulmonic_TEE",
+          "Pulmonic_Valve_TEE",
+          "3D_MV_LV_Assessment"
+        ]
+      },
+      {
+        "title": "Masses, Transplant & Structural",
+        "meta": "Intracardiac masses, the transplanted heart, and TEE-guided procedures.",
+        "lectures": [
+          "Neoplastic_Cardiac_Tumors",
+          "Heart_Transplant_TEE",
+          "Structural_Mitral_Valve",
+          "Structural_TV_Interventions"
+        ]
+      }
+    ]
+  },
+  "residency": {
+    "intro": "Curated lecture paths for anesthesiology residents. Every lecture also lives in the full ABA library.",
+    "years": [
+      {
+        "key": "ca1",
+        "label": "CA-1",
+        "tagline": "Foundations: physiology, monitors, drugs, and blood.",
+        "intro": "Start here: the physiology, monitoring, pharmacology, and coagulation behind every cardiac case, and the core of the ABA BASIC exam.",
+        "groups": [
+          {
+            "title": "Cardiovascular Physiology",
+            "meta": "The cardiac cycle, pressure–volume loops, and the numbers behind them.",
+            "lectures": [
+              "A_Foundations_of_Adult_Cardiac_Anesthesiology",
+              "Cardiovascular_Physiology",
+              "Hemodynamic_Calculations",
+              "Fluid_Responsiveness"
+            ]
+          },
+          {
+            "title": "Monitoring",
+            "meta": "Arterial and central lines, the PA catheter, and cardiac output.",
+            "lectures": [
+              "Basic_Intraoperative_Monitoring",
+              "Advanced_Monitoring_Hypotension_Prediction",
+              "RHC_LHC_CO_Calculation"
+            ]
+          },
+          {
+            "title": "Pharmacology & Preoperative Care",
+            "meta": "Vasoactive drugs, induction agents, home medications, and the preop workup.",
+            "lectures": [
+              "Hemodynamic_Medications",
+              "Perioperative_Medication_Management",
+              "Preop_Patient_Evaluation_Imaging"
+            ]
+          },
+          {
+            "title": "Blood & Coagulation",
+            "meta": "Heparin and protamine, viscoelastic testing, and blood conservation.",
+            "lectures": [
+              "Coagulation_Monitoring",
+              "Blood_Conservation"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ca2",
+        "label": "CA-2",
+        "tagline": "The cardiac rotation: bypass, TEE, valves, and the aorta.",
+        "intro": "Built for the cardiac rotation: the bypass circuit, your first TEE exams, valve and coronary disease, and the aorta.",
+        "groups": [
+          {
+            "title": "TEE Fundamentals",
+            "meta": "Physics, the standard views, artifacts, and ventricular function.",
+            "lectures": [
+              "Ultrasound_Physics_TEE",
+              "Comprehensive_TEE_Exam",
+              "TEE_Artifacts_Pitfalls",
+              "Echo_LV_Function",
+              "Echo_RV_Function_PulmHTN"
+            ]
+          },
+          {
+            "title": "Bypass & Separation",
+            "meta": "The pump, cannulation and myocardial protection, coming off bypass, and pacing.",
+            "lectures": [
+              "Physiologic_Effects_CPB",
+              "Cardiac_Cannulation_Protection",
+              "Separating_From_Bypass",
+              "Temporary_Epicardial_Pacemakers"
+            ]
+          },
+          {
+            "title": "Valve & Coronary Disease",
+            "meta": "Aortic and mitral disease, ischemic heart disease, and endocarditis.",
+            "lectures": [
+              "Management_AV_Pathology",
+              "Mitral_Valvular_Heart_Disease",
+              "Ischemic_Heart_Disease",
+              "Endocarditis_Infiltrative"
+            ]
+          },
+          {
+            "title": "Aorta, Lung & Brain",
+            "meta": "Aortic emergencies, one-lung ventilation, neuroprotection, and recovery.",
+            "lectures": [
+              "Acute_Aortic_Syndromes",
+              "Aortic_Dissection_Additional",
+              "Lung_Isolation_OLV",
+              "Neurophysiologic_Monitoring",
+              "Delirium_POCD",
+              "Pain_Management"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "ca3",
+        "label": "CA-3",
+        "tagline": "Advanced cardiac: echo, support, transplant, and structural.",
+        "intro": "For the advanced cardiac rotation and ADVANCED exam prep: valve-level TEE, mechanical support and transplant, imaging, structural heart, and congenital disease.",
+        "groups": [
+          {
+            "title": "Advanced TEE",
+            "meta": "Diastology, strain, and a valve-by-valve series.",
+            "lectures": [
+              "Diastology_Restrictive",
+              "Strain_Imaging",
+              "Aortic_Valve_TEE",
+              "Mitral_Valve_Assessment_TEE",
+              "Tricuspid_Pulmonic_TEE",
+              "Pulmonic_Valve_TEE",
+              "3D_MV_LV_Assessment"
+            ]
+          },
+          {
+            "title": "Heart Failure, Support & Transplant",
+            "meta": "Temporary and durable MCS, right heart failure, and transplantation.",
+            "lectures": [
+              "Temporary_MCS",
+              "Mechanical_Circulatory_Support",
+              "Right_Heart_Failure",
+              "Advances_HF_Heart_Transplant",
+              "Heart_Transplant"
+            ]
+          },
+          {
+            "title": "Imaging & Pulmonary Vascular Disease",
+            "meta": "CT and MRI, pulmonary hypertension, PE, the thoracic aorta, and cardiac masses.",
+            "lectures": [
+              "Cardiac_Imaging_CT_MRI",
+              "Pulmonary_Hypertension_CTEPH",
+              "PE_Management_POCUS",
+              "Thoracic_Vascular_Disease",
+              "Neoplastic_Cardiac_Tumors"
+            ]
+          },
+          {
+            "title": "Structural, EP & Congenital",
+            "meta": "Transcatheter valves, LAA occlusion, devices, and adult congenital disease.",
+            "lectures": [
+              "Structural_Mitral_Valve",
+              "Cardioversion_LAAO",
+              "Pacemakers_ICDs",
+              "Adult_Congenital_HD"
+            ]
+          }
         ]
       }
     ]

@@ -41,6 +41,14 @@ def esc(s): return html.escape(s, quote=True)
 
 CC = DATA.get("critical_care", {"intro": "", "groups": []})
 CC_SLUGS = {s for g in CC["groups"] for s in g["lectures"]}
+TEE = DATA.get("tee", {"intro": "", "groups": []})
+TEE_SLUGS = {s for g in TEE["groups"] for s in g["lectures"]}
+RES = DATA.get("residency", {"intro": "", "years": []})
+YEARS = RES["years"]
+def year_slugs(y): return {s for g in y["groups"] for s in g["lectures"]}
+def year_counts(y):
+    sl = [s for g in y["groups"] for s in g["lectures"]]
+    return len(sl), sum(1 for s in sl if (DATA["lectures"][s].get("youtube") or "").strip())
 
 def lecture_link(slug, cross_tag=True):
     lec = DATA["lectures"][slug]
@@ -51,6 +59,8 @@ def lecture_link(slug, cross_tag=True):
     if yt:
         cc = ('<a class="chip chip-cc" href="critical_care.html" title="Also in the Critical Care library">'
               '+ Critical Care</a>') if (cross_tag and slug in CC_SLUGS) else ""
+        cc += ('<a class="chip chip-tee" href="tee.html" title="Also in the TEE library">'
+               '+ TEE</a>') if (cross_tag and slug in TEE_SLUGS) else ""
         return (f'<li class="lec live"><a href="{esc(yt)}" target="_blank" rel="noopener">'
                 f'<span class="play" aria-hidden="true">▶</span>{title}</a>{by}'
                 f'<span class="chip chip-live">Watch</span>{cc}</li>')
@@ -66,12 +76,16 @@ n_recorded   = sum(1 for l in lectures.values() if l.get("status") == "recorded"
 n_live       = sum(1 for l in lectures.values() if (l.get("youtube") or "").strip())
 n_cc = sum(len(g["lectures"]) for g in CC["groups"])
 n_cc_live = sum(1 for s in CC_SLUGS if (lectures[s].get("youtube") or "").strip())
+n_tee = sum(len(g["lectures"]) for g in TEE["groups"])
+n_tee_live = sum(1 for s in TEE_SLUGS if (lectures[s].get("youtube") or "").strip())
 
 # ----- "Now Streaming" thumbnail gallery -----
 THUMB_DIR = "thumbnails/"
 # Newest first — most recently added lectures lead the gallery and the homepage strip.
 # When you add a new video, move its slug to the top of this list.
 GALLERY_ORDER = [
+    # Nov 2026
+    "Pulmonic_Valve_TEE", "Ultrasound_Physics_TEE",
     # Sept 2026
     "Temporary_MCS",
     # latest batch
@@ -465,6 +479,8 @@ CSS = """
   .chip-plan{{color:var(--plan);background:var(--plan-bg);}}
   a.chip-cc{{color:#9a3b3b;background:#f8e4e1;text-decoration:none;border-bottom:none;font-weight:700;}}
   a.chip-cc:hover{{background:#f1d0cb;border-bottom:none;}}
+  a.chip-tee{{color:#2f5d8a;background:#e2ecf6;text-decoration:none;border-bottom:none;font-weight:700;}}
+  a.chip-tee:hover{{background:#cfdff0;border-bottom:none;}}
 
   body.live-only .lec:not(.live){{display:none;}}
   body.live-only .item:not(:has(.lec.live)){{display:none;}}
@@ -493,14 +509,14 @@ CSS = """
 """
 CSS = CSS.replace("{{", "{").replace("}}", "}") + """
   /* ---------- top nav ---------- */
-  .topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;
-    padding:11px 24px;background:rgba(255,253,246,.93);backdrop-filter:blur(8px);
+  .topnav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+    padding:11px 20px;background:rgba(255,253,246,.93);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--rule);}
   .topnav .brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);
     font-weight:600;font-size:17px;color:#2f2b24;text-decoration:none;}
   .topnav .brand .anchor{width:21px;height:21px;color:var(--gold-deep);}
-  .topnav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;}
-  .topnav .links a{padding:7px 13px;border-radius:20px;text-decoration:none;font-size:13.5px;
+  .topnav .links{margin-left:auto;display:flex;gap:1px;flex-wrap:wrap;justify-content:flex-end;}
+  .topnav .links a{padding:7px 8px;border-radius:20px;text-decoration:none;font-size:13px;white-space:nowrap;
     font-weight:700;color:#5d5648;}
   .topnav .links a:hover{background:var(--gold-soft);color:var(--gold-deep);}
   .topnav .links a.active{background:var(--gold);color:#3a2f10;}
@@ -515,7 +531,7 @@ CSS = CSS.replace("{{", "{").replace("}}", "}") + """
     text-shadow:0 1px 7px rgba(255,253,246,.95),0 0 3px rgba(255,253,246,.8);}
 
   /* ---------- doorways (landing) ---------- */
-  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:6px 0 8px;}
+  .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin:6px 0 8px;}
   .door{display:block;text-decoration:none;border-radius:20px;overflow:hidden;border:1px solid var(--rule);
     background:var(--paper);box-shadow:0 10px 26px rgba(120,100,60,.10);transition:transform .15s,box-shadow .15s;}
   .door:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(120,100,60,.16);}
@@ -523,10 +539,25 @@ CSS = CSS.replace("{{", "{").replace("}}", "}") + """
   .door.lib .art{background:linear-gradient(160deg,#efe2bd,#e3c878);}
   .door.pod .art{background:linear-gradient(160deg,#cfe7ee,#a9d6dd);}
   .door.cc .art{background:linear-gradient(160deg,#f6ddd6,#e9b3a8);}
+  .door.tee .art{background:linear-gradient(160deg,#e3edf7,#b9cfe6);}
   .cc-intro{display:flex;align-items:center;gap:18px;background:linear-gradient(160deg,#fbefe9,#f4dcd4);
     border:1px solid var(--rule);border-radius:18px;padding:14px 20px;margin:6px 0 22px;}
   .cc-intro svg{flex:none;width:64px;height:64px;}
   .cc-intro p{margin:0;font-family:var(--serif);font-style:italic;color:#4a443a;font-size:16px;}
+  .tee-intro{background:linear-gradient(160deg,#eef4fa,#d9e6f3);}
+  .ca-intro{background:linear-gradient(160deg,#f7f2e4,#ece0bf);}
+  .tracks-wrap{margin:24px 0 8px;}
+  .tracks-h{font-family:var(--serif);font-weight:600;font-size:24px;color:#2a2722;margin:0 0 4px;}
+  .tracks-sub{font-size:14px;color:var(--muted);margin:0 0 14px;}
+  .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+  .track{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:inherit;
+    background:linear-gradient(160deg,#fbf7ec,#efe4c6);border:1px solid var(--rule);transition:transform .15s ease, box-shadow .15s ease;}
+  .track:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(120,100,60,.16);}
+  .track .ticon svg{width:52px;height:52px;display:block;}
+  .track .ttxt{display:flex;flex-direction:column;gap:2px;}
+  .track .ttxt b{font-family:var(--serif);font-weight:600;font-size:20px;color:#2f2b24;}
+  .track .ttxt span{font-size:13.5px;color:#5d5648;}
+  .track .ttxt em{font-style:normal;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
   .door .art svg{height:72px;width:72px;}
   .door .txt{padding:18px 20px 20px;}
   .door .txt h3{font-family:var(--serif);font-weight:600;font-size:21px;margin:0 0 6px;color:#2f2b24;}
@@ -624,6 +655,20 @@ ICON_CC = ('<svg viewBox="0 0 64 64" fill="none" stroke="#9a3b3b" stroke-width="
            '<path d="M13 31 h9 l4 -9 l6 17 l5 -12 l3 4 h11" stroke="#c0392b"/>'
            '<line x1="24" y1="52" x2="40" y2="52"/><line x1="32" y1="46" x2="32" y2="52"/></svg>')
 
+ICON_TEE = ('<svg viewBox="0 0 64 64" fill="none" stroke="#2f5d8a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M32 9 L14.3 47.1 A42 42 0 0 0 49.7 47.1 Z" fill="#fffdf6"/>'
+            '<path d="M22.7 28.9 A22 22 0 0 0 41.3 28.9" stroke="#7fa6cc" stroke-width="2" stroke-dasharray="3 3"/>'
+            '<path d="M18.5 38 A32 32 0 0 0 45.5 38" stroke="#7fa6cc" stroke-width="2" stroke-dasharray="3 3"/>'
+            '<path d="M27 35 q5 -6 10 0 q-5 5 -10 0 z" fill="#c0392b" stroke="#9a3b3b" stroke-width="1.6"/>'
+            '<circle cx="32" cy="9" r="3.2" fill="#2f5d8a"/></svg>')
+
+def icon_ca(n):
+    stripes = "".join(f'<rect x="13" y="{46 - i*7}" width="38" height="4.6" rx="1.6" fill="#d9b53e" stroke="#a07f17" stroke-width="0.8"/>' for i in range(n))
+    return ('<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M9 12 h46 v38 a5 5 0 0 1 -5 5 h-36 a5 5 0 0 1 -5 -5 z" fill="#22304d" stroke="#14203a" stroke-width="2.4"/>'
+            '<path d="M32 16.5 l2.2 4.5 4.9 .7 -3.6 3.4 .9 4.9 -4.4 -2.3 -4.4 2.3 .9 -4.9 -3.6 -3.4 4.9 -.7 z" fill="#d9b53e"/>'
+            + stripes + '</svg>')
+
 ICON_MIC = ('<svg viewBox="0 0 64 64" fill="none" stroke="#2f7d8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
             '<rect x="24" y="10" width="16" height="28" rx="8" fill="#fffdf6"/>'
             '<path d="M18 30 a14 14 0 0 0 28 0"/><line x1="32" y1="44" x2="32" y2="54"/>'
@@ -637,6 +682,8 @@ def topnav(active):
             '<div class="links">' + lk("index.html", "Home", "home")
             + lk("lectures.html", "ABA Content Lecture Library", "lectures")
             + lk("critical_care.html", "Critical Care", "cc")
+            + lk("tee.html", "TEE", "tee")
+            + "".join(lk(f'{y["key"]}.html', y["label"], y["key"]) for y in YEARS)
             + lk("qbank.html", "Question Bank", "qbank")
             + lk("chronicles.html", "The Chronicles", "chronicles") + '</div></nav>')
 
@@ -740,6 +787,15 @@ for _k, _lab in (("apple", "Apple Podcasts"), ("spotify", "Spotify"), ("youtube"
         _subs.append(f'<a href="{esc(_sb[_k])}" target="_blank" rel="noopener">{_lab}</a>')
 subscribe_html = ('<div class="subscribe">' + "".join(_subs) + '</div>') if _subs else ''
 
+def _track_card(y):
+    n, live = year_counts(y)
+    return (f'<a class="track" href="{y["key"]}.html"><span class="ticon">{icon_ca(int(y["label"][-1]))}</span>'
+            f'<span class="ttxt"><b>{esc(y["label"])}</b><span>{esc(y.get("tagline",""))}</span>'
+            f'<em>{live} available · {n} lectures</em></span></a>')
+TRACKS_HTML = ('<section class="tracks-wrap"><h2 class="tracks-h">Residency Tracks</h2>'
+               f'<p class="tracks-sub">{esc(RES.get("intro",""))}</p>'
+               '<div class="tracks">' + "".join(_track_card(y) for y in YEARS) + '</div></section>') if YEARS else ""
+
 # ===================== build the three pages =====================
 landing_inner = f'''<header class="hero">
   <div class="hero-content">
@@ -754,8 +810,10 @@ landing_inner = f'''<header class="hero">
   <div class="doors">
     <a class="door lib" href="lectures.html"><div class="art">{ICON_BOOK}</div><div class="txt"><h3>ABA Content Lecture Library</h3><p>Video modules covering the ABA Advanced Cardiac Anesthesiology content outline — built for fellows and anyone brushing up.</p><div class="go">Enter the library →</div><div class="meta">{n_live} available · {n_topics} topics</div></div></a>
     <a class="door cc" href="critical_care.html"><div class="art">{ICON_CC}</div><div class="txt"><h3>Critical Care</h3><p>Shock, mechanical support, monitoring, and the post–cardiac surgery ICU — including lectures shared with the cardiac library.</p><div class="go">Enter the ICU →</div><div class="meta">{n_cc_live} available · {n_cc} lectures</div></div></a>
+    <a class="door tee" href="tee.html"><div class="art">{ICON_TEE}</div><div class="txt"><h3>TEE</h3><p>Transesophageal echo from the physics up — the comprehensive exam, artifacts, ventricular function, and every valve.</p><div class="go">Enter the echo lab →</div><div class="meta">{n_tee_live} available · {n_tee} lectures</div></div></a>
     <a class="door pod" href="chronicles.html"><div class="art">{ICON_MIC}</div><div class="txt"><h3>The Chronicles</h3><p>A history podcast &amp; archive — episodes, articles, and films on the people and breakthroughs behind modern cardiac care.</p><div class="go">Open the Chronicles →</div><div class="meta">{n_entries} entries &amp; growing</div></div></a>
   </div>
+  {TRACKS_HTML}
   {gallery_html(limit=4, heading="Latest Lectures", sub="Fresh video modules — tap to watch on YouTube.", more_link="lectures.html")}
 </div>'''
 
@@ -803,6 +861,59 @@ cc_inner = f'''<header class="banner">{SCENE}
   {"".join(cc_sections)}
 </div>'''
 
+tee_sections = []
+for i, g in enumerate(TEE["groups"]):
+    lis = "".join(lecture_link(s, cross_tag=False) for s in g["lectures"])
+    tee_sections.append(
+        f'<section class="aba tint-{i%6}" id="tee-{i+1}">'
+        f'<h2><span class="letter">{i+1}</span>{esc(g["title"])}</h2>'
+        f'<p class="section-meta">{esc(g.get("meta",""))}</p>'
+        f'<div class="items"><div class="item"><ul class="lectures">{lis}</ul></div></div></section>')
+tee_inner = f'''<header class="banner">{SCENE}
+  <div class="banner-in"><h1>TEE<br>Library</h1><p class="sub">Transesophageal echo — from the physics to the valves.</p></div>
+</header>
+<div class="stats">
+  <div class="stat"><span class="n">{len(TEE["groups"])}</span><span class="l">Topic Areas</span></div>
+  <div class="stat"><span class="n">{n_tee}</span><span class="l">Lectures</span></div>
+  <div class="stat"><span class="n">{n_tee_live}</span><span class="l">Now Streaming</span></div>
+</div>
+<div class="body">
+  <div class="cc-intro tee-intro">{ICON_TEE}<p>{esc(TEE.get("intro",""))}</p></div>
+  {gallery_html(only=TEE_SLUGS, sub="TEE lectures available now — tap a card to play on YouTube.")}
+  <div class="toolbar">
+    <label><input type="checkbox" id="liveOnly"> Show available lectures only</label>
+  </div>
+  {"".join(tee_sections)}
+</div>'''
+
+def year_inner(y):
+    secs = []
+    for i, g in enumerate(y["groups"]):
+        lis = "".join(lecture_link(s, cross_tag=False) for s in g["lectures"])
+        secs.append(
+            f'<section class="aba tint-{i%6}" id="{y["key"]}-{i+1}">'
+            f'<h2><span class="letter">{i+1}</span>{esc(g["title"])}</h2>'
+            f'<p class="section-meta">{esc(g.get("meta",""))}</p>'
+            f'<div class="items"><div class="item"><ul class="lectures">{lis}</ul></div></div></section>')
+    n, live = year_counts(y)
+    return f'''<header class="banner">{SCENE}
+  <div class="banner-in"><h1>{esc(y["label"])}<br>Track</h1><p class="sub">{esc(y.get("tagline",""))}</p></div>
+</header>
+<div class="stats">
+  <div class="stat"><span class="n">{len(y["groups"])}</span><span class="l">Topic Areas</span></div>
+  <div class="stat"><span class="n">{n}</span><span class="l">Lectures</span></div>
+  <div class="stat"><span class="n">{live}</span><span class="l">Now Streaming</span></div>
+</div>
+<div class="body">
+  <div class="cc-intro ca-intro">{icon_ca(int(y["label"][-1]))}<p>{esc(y.get("intro",""))}</p></div>
+  {gallery_html(only=year_slugs(y), sub=y["label"] + " lectures available now — tap a card to play on YouTube.")}
+  <div class="toolbar">
+    <label><input type="checkbox" id="liveOnly"> Show available lectures only</label>
+  </div>
+  {"".join(secs)}
+  <p class="welcome">Looking for something else? Every lecture lives in the <a href="lectures.html">full ABA library</a>.</p>
+</div>'''
+
 SCRIPT_LECTURES = """<script>
 (function(){
   var items = Array.from(document.querySelectorAll('.item'));
@@ -840,10 +951,21 @@ chron_inner = f'''<header class="banner">{SCENE}
 (HERE / "critical_care.html").write_text(
     shell("Critical Care · " + BRAND, "Critical care lectures for the cardiovascular ICU: shock, mechanical circulatory support, monitoring, and post-cardiac surgery care.", cc_inner, "cc", SCRIPT_LECTURES),
     encoding="utf-8")
+(HERE / "tee.html").write_text(
+    shell("TEE · " + BRAND, "Transesophageal echocardiography lectures: ultrasound physics, the comprehensive exam, artifacts, ventricular function, and the valves.", tee_inner, "tee", SCRIPT_LECTURES),
+    encoding="utf-8")
+for y in YEARS:
+    (HERE / f'{y["key"]}.html').write_text(
+        shell(f'{y["label"]} Track · ' + BRAND, f'{y["label"]} resident lecture track: ' + y.get("tagline", ""),
+              year_inner(y), y["key"], SCRIPT_LECTURES),
+        encoding="utf-8")
 (HERE / "chronicles.html").write_text(
     shell("The Chronicles · " + BRAND, POD.get("blurb", "A history podcast on cardiac surgery and anesthesia."), chron_inner, "chronicles"),
     encoding="utf-8")
 
-print("Wrote index.html, lectures.html, critical_care.html, chronicles.html")
+print("Wrote index.html, lectures.html, critical_care.html, tee.html, chronicles.html")
+print(f"tee: groups={len(TEE['groups'])} lectures={n_tee} streaming={n_tee_live}")
+for _y in YEARS:
+    print(f"{_y['label']}: wrote {_y['key']}.html lectures={year_counts(_y)[0]} streaming={year_counts(_y)[1]}")
 print(f"critical care: groups={len(CC['groups'])} lectures={n_cc} streaming={n_cc_live}")
 print(f"lectures: sections={n_sections} topics={n_topics} recorded={n_recorded} streaming={n_live}; episodes={n_entries}")
