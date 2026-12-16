@@ -552,6 +552,7 @@
           "gap_note": "",
           "lectures": [
             "Mitral_Valvular_Heart_Disease",
+            "Mitral_Valve_Assessment_TEE",
             "Structural_Mitral_Valve"
           ]
         },
@@ -1056,9 +1057,10 @@
       "slug": "Mitral_Valve_Assessment_TEE",
       "title": "Mitral Valve Assessment TEE",
       "lecturer": "",
-      "youtube": "",
+      "youtube": "https://youtu.be/m58jIyXgpQs",
       "status": "recorded",
-      "recording_file": "Mitral valve TEE Resident Lecture.mp4"
+      "recording_file": "Mitral_Valve_TEE.mp4",
+      "thumbnail": "mitral_valve_tee.jpg"
     },
     "Aortic_Valve_TEE": {
       "slug": "Aortic_Valve_TEE",

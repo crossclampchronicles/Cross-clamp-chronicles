@@ -84,6 +84,8 @@ THUMB_DIR = "thumbnails/"
 # Newest first — most recently added lectures lead the gallery and the homepage strip.
 # When you add a new video, move its slug to the top of this list.
 GALLERY_ORDER = [
+    # Dec 2026
+    "Mitral_Valve_Assessment_TEE",
     # Nov 2026
     "Pulmonic_Valve_TEE", "Ultrasound_Physics_TEE",
     # Sept 2026
