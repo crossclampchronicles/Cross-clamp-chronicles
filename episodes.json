@@ -6,12 +6,36 @@
     "apple_url": "https://podcasts.apple.com/us/podcast/cross-clamp-chronicles/id1851348321",
     "subscribe": {
       "apple": "https://podcasts.apple.com/us/podcast/cross-clamp-chronicles/id1851348321",
-      "spotify": "",
-      "youtube": "",
-      "rss": "https://api.riverside.fm/hosting/na7mGd8o.rss"
+      "spotify": "https://open.spotify.com/show/1WRr2wKFh4ju14qlXnXuNZ",
+      "youtube": "https://www.youtube.com/playlist?list=PLPDMMH3cZZc0",
+      "amazon": "https://music.amazon.com/podcasts/09646cbf-8427-46cf-adb3-84fc0c834669/cross-clamp-chronicles",
+      "iheart": "https://www.iheart.com/podcast/269-cross-clamp-chronicles-352004676/",
+      "deezer": "https://www.deezer.com/us/show/1003864912",
+      "pocketcasts": "https://pca.st/hoc656ta",
+      "rss": "https://api.riverside.com/hosting/na7mGd8o.rss"
     }
   },
   "episodes": [
+    {
+      "type": "Episode",
+      "label": "03",
+      "title": "Helen Taussig and the Blue Baby Operation: The Blalock-Taussig-Thomas Shunt",
+      "date": "December 2026",
+      "summary": "In 1944, a 15-month-old with tetralogy of Fallot went to the operating room at Johns Hopkins with drop ether for anesthesia and came out pink. John Bryant and Christina Jelly tell the story of Dr. Helen B. Taussig and the shunt she pushed Alfred Blalock and Vivien Thomas to build.",
+      "apple_episode_id": "1000806816608",
+      "video": "https://www.youtube.com/watch?v=2mW7M7YpkZM",
+      "notes": [
+        "Taussig's early life: dyslexia, tuberculosis, and Cape Cod; Radcliffe and Berkeley; why Harvard turned her away; Johns Hopkins and Mary Garrett's gift.",
+        "The Harriet Lane Heart Clinic: losing much of her hearing, Taussig learned to diagnose congenital heart disease by touch and fluoroscopy.",
+        "Rheumatic fever, the patent ductus arteriosus, and Robert Gross's reply: \"I close ductuses, I do not make them.\"",
+        "Alfred Blalock and Vivien Thomas, and the canine model of tetralogy of Fallot built in the Hopkins lab.",
+        "November 29, 1944: Eileen Saxon, a palpable pulse as the only monitor, and the anesthesia team of Austin Lamont and Merel Harmel.",
+        "The next patients, Barbara Rosenthal and Marvin Mason; the credit fight over the 1945 JAMA paper; and Taussig's later work on thalidomide."
+      ],
+      "references": [
+        "Blalock A, Taussig HB. The surgical treatment of malformations of the heart in which there is pulmonary stenosis or pulmonary atresia. JAMA. 1945;128(3):189–202."
+      ]
+    },
     {
       "type": "Episode",
       "label": "02",
@@ -37,10 +61,20 @@
         "Ferraris VA, et al. 2011 Update to the STS and SCA Blood Conservation Clinical Practice Guidelines. Ann Thorac Surg. 2011;91(3):944–982."
       ],
       "resources": [
-        { "label": "2011 STS/SCA Blood Conservation Clinical Practice Guidelines — Annals of Thoracic Surgery", "url": "https://www.annalsthoracicsurgery.org/article/S0003-4975(10)02888-2/fulltext" },
-        { "label": "A Brief History of Blood Transfusion — Stanford Blood Center", "url": "https://stanfordbloodcenter.org/a-brief-history-of-blood-transfusion-through-the-years/" },
-        { "label": "Transfusion Medicine History — AABB", "url": "https://www.aabb.org/blood-biotherapies/blood/transfusion-medicine/transfusion-medicine-resources/transfusion-medicine-history" }
-      ]
+        {
+          "label": "2011 STS/SCA Blood Conservation Clinical Practice Guidelines — Annals of Thoracic Surgery",
+          "url": "https://www.annalsthoracicsurgery.org/article/S0003-4975(10)02888-2/fulltext"
+        },
+        {
+          "label": "A Brief History of Blood Transfusion — Stanford Blood Center",
+          "url": "https://stanfordbloodcenter.org/a-brief-history-of-blood-transfusion-through-the-years/"
+        },
+        {
+          "label": "Transfusion Medicine History — AABB",
+          "url": "https://www.aabb.org/blood-biotherapies/blood/transfusion-medicine/transfusion-medicine-resources/transfusion-medicine-history"
+        }
+      ],
+      "video": "https://www.youtube.com/watch?v=zu1ca5WLZNo"
     },
     {
       "type": "Episode",
@@ -66,10 +100,20 @@
         "McRae D. Every Second Counts: The Race to Transplant the First Human Heart. New York: G.P. Putnam's Sons; 2006."
       ],
       "resources": [
-        { "label": "Norman E. Shumway, MD, PhD: Visionary, innovator, humorist — J Thorac Cardiovasc Surg (2009)", "url": "https://www.jtcvs.org/article/S0022-5223(08)01934-X/fulltext" },
-        { "label": "50 Years Ago, Stanford Heart Doctors Made History — Stanford Medicine", "url": "https://med.stanford.edu/news/all-news/2018/01/50-years-ago-stanford-heart-doctors-made-history.html" },
-        { "label": "Norman E. Shumway — Encyclopaedia Britannica", "url": "https://www.britannica.com/biography/Norman-E-Shumway" }
-      ]
+        {
+          "label": "Norman E. Shumway, MD, PhD: Visionary, innovator, humorist — J Thorac Cardiovasc Surg (2009)",
+          "url": "https://www.jtcvs.org/article/S0022-5223(08)01934-X/fulltext"
+        },
+        {
+          "label": "50 Years Ago, Stanford Heart Doctors Made History — Stanford Medicine",
+          "url": "https://med.stanford.edu/news/all-news/2018/01/50-years-ago-stanford-heart-doctors-made-history.html"
+        },
+        {
+          "label": "Norman E. Shumway — Encyclopaedia Britannica",
+          "url": "https://www.britannica.com/biography/Norman-E-Shumway"
+        }
+      ],
+      "video": "https://www.youtube.com/watch?v=0xNDcMLB1kY"
     }
   ]
 }

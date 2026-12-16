@@ -782,7 +782,7 @@ _sb = dict(POD.get("subscribe", {}))
 if APPLE_URL and not _sb.get("apple"):
     _sb["apple"] = APPLE_URL
 _subs = []
-for _k, _lab in (("apple", "Apple Podcasts"), ("spotify", "Spotify"), ("youtube", "YouTube"), ("rss", "RSS")):
+for _k, _lab in (("apple", "Apple Podcasts"), ("spotify", "Spotify"), ("youtube", "YouTube"), ("amazon", "Amazon Music"), ("iheart", "iHeartRadio"), ("deezer", "Deezer"), ("pocketcasts", "Pocket Casts"), ("rss", "RSS")):
     if _sb.get(_k):
         _subs.append(f'<a href="{esc(_sb[_k])}" target="_blank" rel="noopener">{_lab}</a>')
 subscribe_html = ('<div class="subscribe">' + "".join(_subs) + '</div>') if _subs else ''
