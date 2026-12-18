@@ -118,17 +118,15 @@ and regenerate. To change colors, fonts, or copy, edit `build_site.py`.
 ---
 
 ## What's in the site
-- Maroon academic header with your name and Vanderbilt affiliation.
+- Maroon academic header with the Cross-Clamp Chronicles name.
 - A stats bar (sections, topics, recorded, now-streaming) that updates itself.
 - All 12 ABA sections with every sub-code as a searchable keyword.
 - Live search box + "show available lectures only" toggle.
 - Mobile-responsive, prints cleanly, no external dependencies or tracking.
 
 ## Branding / promotion notes
-- Currently branded **personal / Vanderbilt** with an explicit disclaimer that it doesn't
-  represent VUMC or any society. Keep it this way unless the SCA formally agrees to
-  sponsor or endorse it — implying endorsement without it can cause problems.
+- Branded as an independent personal project (Cross-Clamp Chronicles), with a disclaimer that it
+  doesn't represent any employer, institution, or professional society. Keep it this way unless a
+  society formally agrees to sponsor or endorse it.
 - To pitch to the SCA: share the live URL with the SCA education committee / newsletter,
   post in the SCA member community, and link it from your YouTube channel's About page.
-- Before going fully public, a quick courtesy check with your VUMC department/comms about
-  using the Vanderbilt name on an external educational site is worthwhile.

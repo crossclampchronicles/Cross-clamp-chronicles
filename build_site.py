@@ -14,7 +14,7 @@ A lecture becomes a clickable "Watch" link as soon as it has a youtube URL.
 Everything else shows a status chip and is not clickable.
 
 Design: warm "Ghibli" storybook palette (soft sky, rolling hills, golden light)
-with Vanderbilt gold accents and VUMC branding.
+with gold accents.
 """
 
 import json, html, datetime, pathlib
@@ -25,7 +25,7 @@ DATA = json.load(open(HERE / "curriculum.json", encoding="utf-8"))
 SITE_TITLE   = "Adult Cardiac Anesthesiology"
 SITE_TAGLINE = "A cardiothoracic anesthesia lecture library, organized by the ABA Advanced Cardiac Anesthesiology content outline."
 AUTHOR       = "John Bryant, MD"
-DEPT         = "Vanderbilt University Medical Center"
+DEPT         = ""
 DIVISION     = "Division of Cardiothoracic Anesthesiology"
 YOUTUBE_CHANNEL = ""   # <- paste your YouTube channel / playlist URL here when ready
 CONTACT_EMAIL   = "crossclampchronicles@mail.com"
@@ -692,10 +692,10 @@ def topnav(active):
 FOOTER = (f'<footer>'
           f'<svg class="hills" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">'
           f'<path d="M0,38 C200,18 420,30 640,24 C880,17 1020,38 1200,28 L1200,0 L0,0 Z" fill="#fffdf6"/></svg>'
-          f'<div>{esc(BRAND)} — cardiothoracic anesthesia education from {esc(AUTHOR)}, {esc(DEPT)}. '
+          f'<div>{esc(BRAND)} — cardiothoracic anesthesia education from {esc(AUTHOR)}. '
           f'Questions, ideas, or corrections: <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>.</div>'
           f'<div class="disclaimer">For educational purposes only; not medical advice. Views are the author&#39;s own and '
-          f'do not represent {esc(DEPT)} or any professional society. &copy; {year} {esc(AUTHOR)}. Updated {today}.</div></footer>')
+          f'do not represent any employer, institution, or professional society. &copy; {year} {esc(AUTHOR)}. Updated {today}.</div></footer>')
 
 def shell(title, desc, inner, active, script=""):
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
