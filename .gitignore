@@ -5,3 +5,6 @@ __pycache__/
 .Rhistory
 curriculum.json.bak
 *.bak
+
+_backup*/
+*.bak

@@ -1388,9 +1388,10 @@
       "slug": "Cardioversion_LAAO",
       "title": "Cardioversion & LAAO Devices",
       "lecturer": "",
-      "youtube": "",
-      "status": "in_progress",
-      "recording_file": ""
+      "youtube": "https://youtu.be/RNohJ1WAD5Y",
+      "status": "recorded",
+      "recording_file": "Cardioversion_LAA_Occluders.mp4",
+      "thumbnail": "cardioversion_laao.jpg"
     },
     "Postop_Care_Vent_TRALI_ARDS": {
       "slug": "Postop_Care_Vent_TRALI_ARDS",
