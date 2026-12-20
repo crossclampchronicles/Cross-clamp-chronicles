@@ -85,7 +85,7 @@ THUMB_DIR = "thumbnails/"
 # When you add a new video, move its slug to the top of this list.
 GALLERY_ORDER = [
     # Dec 2026
-    "Cardioversion_LAAO", "Mitral_Valve_Assessment_TEE",
+    "Tricuspid_Pulmonic_TEE", "Cardioversion_LAAO", "Mitral_Valve_Assessment_TEE",
     # Nov 2026
     "Pulmonic_Valve_TEE", "Ultrasound_Physics_TEE",
     # Sept 2026

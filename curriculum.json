@@ -1075,9 +1075,10 @@
       "slug": "Tricuspid_Pulmonic_TEE",
       "title": "Tricuspid Valve TEE",
       "lecturer": "",
-      "youtube": "",
-      "status": "in_progress",
-      "recording_file": ""
+      "youtube": "https://youtu.be/w1csb4OFNnA",
+      "status": "recorded",
+      "recording_file": "Tricuspid_Valve_TEE.mp4",
+      "thumbnail": "tricuspid_valve_tee.jpg"
     },
     "Pulmonic_Valve_TEE": {
       "slug": "Pulmonic_Valve_TEE",
