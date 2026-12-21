@@ -18,6 +18,80 @@
   "episodes": [
     {
       "type": "Episode",
+      "label": "04",
+      "title": "The First Cardiac Anesthesiologists",
+      "date": "December 2026",
+      "summary": "On November 29, 1944, a young resident named Merel Harmel dripped ether onto a mask, one finger on a blue baby's pulse, as Alfred Blalock did the first Blalock-Taussig shunt. This solo episode tells the story of Harmel and his mentor Austin Lamont, the two physicians who invented cardiac anesthesia on the fly.",
+      "video": "https://www.youtube.com/watch?v=aODm2-hduJM",
+      "links": {
+        "spotify": "https://open.spotify.com/episode/7w15C9zYr25CQbbVYjyg3y",
+        "iheart": "https://www.iheart.com/podcast/269-cross-clamp-chronicles-352004676/episode/episode-4-the-first-cardiac-anesthesiologists-352711150/"
+      },
+      "notes": [
+        "Cold open: Case 1 of the blue baby series, in Harmel and Lamont's own words.",
+        "Anesthesia at Johns Hopkins before 1944.",
+        "Austin Lamont and Merel Harmel: mentor and resident.",
+        "How do you put a blue baby to sleep? Drop ether, a rubber bag, and a finger on the pulse.",
+        "Their 1946 Anesthesiology paper on the first 100 children: the numbers, the near-misses, and the deaths they blamed on themselves in print.",
+        "Olive Berger, the nurse anesthetist who gave most of the blue baby anesthetics but isn't in the paper.",
+        "Leaving Hopkins: building academic anesthesiology at Penn, Albany, Downstate, Chicago and Duke.",
+        "Legacy."
+      ],
+      "references": [
+        "Harmel MH, Lamont A. Anesthesia in the surgical treatment of congenital pulmonic stenosis. Anesthesiology. 1946;7(5):477–498. doi:10.1097/00000542-194609000-00001",
+        "Reves JG, Newman MF. Merel Harmel: Portrait of an Anesthesiology Pioneer. Anesth Analg. 2016;122(2):539–541. doi:10.1213/ANE.0000000000001087",
+        "Muravchick S, Rosenberg H. Austin Lamont and the Evolution of Modern Academic American Anesthesiology. Anesthesiology. 1996;84(2):436–441.",
+        "Benson AR, Horvath C, Everson M, Schoneboom B. Imagining in Time: The Legacy of Olive Berger (1898–1981). AANA J. 2024;92(2). PMID 38809188."
+      ],
+      "resources": [
+        {
+          "label": "The Blue Baby Operation: Blue baby anesthesia — Johns Hopkins Sheridan Libraries",
+          "url": "https://exhibits.library.jhu.edu/exhibits/show/the-blue-baby-operation/blue-baby-anesthesia"
+        },
+        {
+          "label": "Then and now of Hopkins nursing anesthesia — Johns Hopkins School of Nursing (2022)",
+          "url": "https://nursing.jhu.edu/magazine/articles/2022/09/then-and-now-of-hopkins-nursing-anesthesia/"
+        },
+        {
+          "label": "Olive Louise Berger collection — Alan Mason Chesney Medical Archives",
+          "url": "https://medicalarchives.jhmi.edu/collection/olive-louise-berger-collection/"
+        },
+        {
+          "label": "Laying the Foundation: Merel H. Harmel, MD — Duke Anesthesiology",
+          "url": "https://anesthesiology.duke.edu/about/past-chairs-new/harmel"
+        },
+        {
+          "label": "Harmel, founding chair of Dept. of Anesthesiology, passes — Duke School of Medicine (2015)",
+          "url": "https://medschool.duke.edu/blog/harmel-founding-chair-dept-anesthesiology-passes"
+        },
+        {
+          "label": "The Austin Lamont Professorship of Anesthesia — Penn Medicine",
+          "url": "https://www.med.upenn.edu/endowedprofessorships/austin-lamont-professorship-of-anesthesia.html"
+        },
+        {
+          "label": "Cyclopropane — Wood Library-Museum of Anesthesiology",
+          "url": "https://www.woodlibrarymuseum.org/museum/cyclopropane"
+        },
+        {
+          "label": "The Aqualumni Tree — Wood Library-Museum of Anesthesiology",
+          "url": "https://www.woodlibrarymuseum.org/museum/the-aqualumni-tree/"
+        },
+        {
+          "label": "Ether (Betty Lank) — Boston Children's Hospital Archives",
+          "url": "https://archives.childrenshospital.org/a-to-z-exhibit/e-ether"
+        },
+        {
+          "label": "The blue baby operation — Johns Hopkins Hub (2019)",
+          "url": "https://hub.jhu.edu/2019/11/26/blue-baby-operation"
+        },
+        {
+          "label": "Changing the Face of Medicine: Dr. Helen Brooke Taussig — National Library of Medicine",
+          "url": "https://www.nlm.nih.gov/exhibition/changing-the-face-of-medicine/physicians/biography_helen_taussig.html"
+        }
+      ]
+    },
+    {
+      "type": "Episode",
       "label": "03",
       "title": "Helen Taussig and the Blue Baby Operation: The Blalock-Taussig-Thomas Shunt",
       "date": "December 2026",
@@ -34,7 +108,12 @@
       ],
       "references": [
         "Blalock A, Taussig HB. The surgical treatment of malformations of the heart in which there is pulmonary stenosis or pulmonary atresia. JAMA. 1945;128(3):189–202."
-      ]
+      ],
+      "links": {
+        "spotify": "https://open.spotify.com/episode/5uVoKDBvfaXyjEJPeG7w3r",
+        "iheart": "https://www.iheart.com/podcast/269-cross-clamp-chronicles-352004676/episode/helen-taussig-and-the-blue-baby-operation-the-blalock-taussig-thomas-shunt-352005688/",
+        "deezer": "https://www.deezer.com/us/episode/977062632"
+      }
     },
     {
       "type": "Episode",
@@ -74,7 +153,12 @@
           "url": "https://www.aabb.org/blood-biotherapies/blood/transfusion-medicine/transfusion-medicine-resources/transfusion-medicine-history"
         }
       ],
-      "video": "https://www.youtube.com/watch?v=zu1ca5WLZNo"
+      "video": "https://www.youtube.com/watch?v=zu1ca5WLZNo",
+      "links": {
+        "spotify": "https://open.spotify.com/episode/5YfJ5061SWKpEc7AgqMOEY",
+        "iheart": "https://www.iheart.com/podcast/269-cross-clamp-chronicles-352004676/episode/the-history-of-blood-transfusion-from-harvey-to-world-war-ii-with-dr-jerrold-levy-352005699/",
+        "deezer": "https://www.deezer.com/us/episode/976731982"
+      }
     },
     {
       "type": "Episode",
@@ -113,7 +197,12 @@
           "url": "https://www.britannica.com/biography/Norman-E-Shumway"
         }
       ],
-      "video": "https://www.youtube.com/watch?v=0xNDcMLB1kY"
+      "video": "https://www.youtube.com/watch?v=0xNDcMLB1kY",
+      "links": {
+        "spotify": "https://open.spotify.com/episode/052fis4YZsdGNXlgnEbCHT",
+        "iheart": "https://www.iheart.com/podcast/269-cross-clamp-chronicles-352004676/episode/norman-shumway-father-of-heart-transplantation-with-dr-ashish-shah-and-dr-robert-sladen-352005706/",
+        "deezer": "https://www.deezer.com/us/episode/976731992"
+      }
     }
   ]
 }

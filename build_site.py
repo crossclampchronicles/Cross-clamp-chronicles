@@ -596,6 +596,10 @@ CSS = CSS.replace("{{", "{").replace("}}", "}") + """
   .act-watch{background:#fde9e7;color:#c0392b;}
   .act-read{background:var(--soon-bg);color:var(--soon);}
   .act-apple{background:#efe3fb;color:#7b3fb3;}
+  .act-spotify{background:#e3f7ea;color:#1a8f45;}
+  .act-amazon{background:#e3f1fb;color:#14628f;}
+  .act-iheart{background:#fde7ec;color:#c6002b;}
+  .act-deezer{background:#efe8fb;color:#5b2bb5;}
   .episode h3 a{color:#2f2b24;text-decoration:none;}
   .episode h3 a:hover{color:var(--gold-deep);}
   .soon-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;
@@ -741,6 +745,10 @@ def render_episode(ep):
     acts = []
     if ap_url:
         acts.append(f'<a class="act-apple" href="{esc(ap_url)}" target="_blank" rel="noopener">Apple Podcasts ↗</a>')
+    for _pk, _pl in (("spotify", "Spotify"), ("amazon", "Amazon Music"), ("iheart", "iHeartRadio"), ("deezer", "Deezer")):
+        _pu = (ep.get("links") or {}).get(_pk)
+        if _pu:
+            acts.append(f'<a class="act-{_pk}" href="{esc(_pu)}" target="_blank" rel="noopener">{_pl} ↗</a>')
     if ep.get("audio"):
         acts.append(f'<a class="act-listen" href="{esc(ep["audio"])}" target="_blank" rel="noopener">▶ Listen</a>')
     if ep.get("video"):
