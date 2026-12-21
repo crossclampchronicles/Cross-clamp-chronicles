@@ -27,6 +27,10 @@ Listen / Watch / Read button appears automatically), plus optional `notes` and
 `references` lists. Each episode also has a click-down ("Show notes, articles & references")
 built from `notes` (bullets), `references` (bullets), and `resources` — a list of
 `{ "label": "...", "url": "..." }` links for attaching articles, PDFs, or related reading.
+Per-episode platform buttons come from an optional `links` object with any of
+`spotify`, `amazon`, `iheart`, `deezer` (episode URLs). Episode IDs for iHeart and Deezer
+can be pulled from `api.iheart.com/api/v3/podcast/podcasts/352004676/episodes` and
+`api.deezer.com/podcast/1003864912/episodes`.
 Leave a media link blank and it shows a "Coming soon" tag instead.
 Set the podcast's `subscribe` links (Apple/Spotify/YouTube/RSS) at the top of the file.
 Then run `python3 build_site.py`. (Or just send me the details and I'll add them.)
