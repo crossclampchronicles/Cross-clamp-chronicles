@@ -1101,9 +1101,10 @@
       "slug": "Neoplastic_Cardiac_Tumors",
       "title": "Neoplastic Disorders & Cardiac Tumors",
       "lecturer": "",
-      "youtube": "",
-      "status": "in_progress",
-      "recording_file": ""
+      "youtube": "https://youtu.be/cnziopKrzK0",
+      "status": "recorded",
+      "recording_file": "Neoplastic_Disorders_Cardiac_Tumors.mp4",
+      "thumbnail": "cardiac_tumors.jpg"
     },
     "Heart_Transplant_TEE": {
       "slug": "Heart_Transplant_TEE",
