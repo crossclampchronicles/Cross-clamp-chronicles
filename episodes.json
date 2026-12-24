@@ -17,6 +17,190 @@
   },
   "episodes": [
     {
+      "type": "Special",
+      "label": "Xmas",
+      "title": "Holiday Special: The Christmas Issue",
+      "date": "December 2026",
+      "publish_at": "2026-12-24T07:00:00-06:00",
+      "summary": "Every December since 1982, one of the world's most serious medical journals has let its hair down. John opens up the BMJ's Christmas issue and shares his favorites, from parachutes and popsicles to a brain monitor on a zucchini, then tells four true stories that were printed at Christmas.",
+      "video": "https://www.youtube.com/playlist?list=PLPDMMH3cZZc0",
+      "links": {
+        "spotify": "https://open.spotify.com/show/1WRr2wKFh4ju14qlXnXuNZ"
+      },
+      "notes": [
+        "Cold open: as strong as an ox, in the BMJ's own words.",
+        "Where the Christmas issue came from.",
+        "Orthopedic surgeons against anesthesiologists.",
+        "A detour to the European Journal of Anaesthesiology: vegetables, bad breath, nail polish, a banana and a stuffed bunny.",
+        "Coffee, late cases, tangled lines and the popsicle trial.",
+        "Parachutes, and a prayer that went backwards.",
+        "Chocolates on the ward, and Nellie the Elephant.",
+        "Four true stories: John Leacock of Barbados, Raymond Hoffenberg and the first heart transplants, chloroform on Elephant Island, and the surgeon who operated on himself."
+      ],
+      "resources": [
+        {
+          "label": "Subramanian P, Kantharuban S, Subramanian V, Willis-Owen SAG, Willis-Owen CA. Orthopaedic surgeons: as strong as an ox and almost twice as clever? Multicentre prospective comparative study. BMJ 2011;343:d7506.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3240683/"
+        },
+        {
+          "label": "Jarry J. Every Christmas, quirky science gets to shine. McGill Office for Science and Society, December 22, 2023.",
+          "url": "https://www.mcgill.ca/oss/article/critical-thinking-did-you-know/every-christmas-quirky-science-gets-shine"
+        },
+        {
+          "label": "Christmas and the Victorian medical press. Diseases of Modern Life project, University of Oxford. Quotations from the 1869, 1870 and 1878 BMJ and the 1907 Lancet (BMJ January 2, 1869, and December 31, 1870; \"A White Christmas,\" December 28, 1878, pp. 965-966) and for the BMJ's policy on spoofs.",
+          "url": "https://diseasesofmodernlife.site.ox.ac.uk/article/christmas-and-the-victorian-medical-press"
+        },
+        {
+          "label": "Stephen Lock. Wikipedia (background on his editorship and the 1982 issue).",
+          "url": "https://en.wikipedia.org/wiki/Stephen_Lock"
+        },
+        {
+          "label": "Tidsskriftologiens far [interview with Stephen P. Lock, in Norwegian]. Tidsskrift for Den norske legeforening, December 2008.",
+          "url": "https://tidsskriftet.no/2008/12/intervjuet-stephen-p-lock/tidsskriftologiens-far"
+        },
+        {
+          "label": "wjm's Hanging Committee. West J Med 2002;176(2):103 (origin of the name).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1071676/"
+        },
+        {
+          "label": "NPR on the BMJ Christmas issue, December 25, 2023.",
+          "url": "https://www.npr.org/2023/12/25/1198908975/christmas-bmj-health-research"
+        },
+        {
+          "label": "Santa Claus under the knife. Royal College of Anaesthetists Bulletin, Autumn 2024.",
+          "url": "https://rcoa.ac.uk/bulletin/autumn-2024/santa-claus-under-knife"
+        },
+        {
+          "label": "Morris C. i-gel Christmas tree [letter]. Anaesthesia News, December digital issue (Association of Anaesthetists).",
+          "url": "https://anaesthetists.org/Home/Resources-publications/Anaesthesia-News-magazine/Anaesthesia-News-Digital-December/Your-letters-December-issue"
+        },
+        {
+          "label": "European Journal of Anaesthesiology, contents of the December 2018 issue (vol 35, no 12), with its \"Christmas issue\" section.",
+          "url": "https://www.ovid.com/jnls/ejanaesthesiology/toc/2018/12000"
+        },
+        {
+          "label": "European Journal of Anaesthesiology, contents of the December 2019 issue (vol 36, no 12), with its \"Christmas issue\" section.",
+          "url": "https://www.ovid.com/jnls/ejanaesthesiology/toc/2019/12000"
+        },
+        {
+          "label": "Kahn RA, Anyanwu A. Near-infrared spectroscopy in vegetables and humans: an observational study. Eur J Anaesthesiol 2018;35(12):907-910.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30020143/"
+        },
+        {
+          "label": "Sochet AA, Bessone SK, Parilla NW, Nakagawa TA. Transcutaneous carbon dioxide measurements in fruits, vegetables and humans: a prospective observational study. Eur J Anaesthesiol 2019;36(12):904-910.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31464713/"
+        },
+        {
+          "label": "Chen C, Hei Z, Xing J, et al. Laryngoscopic techniques modulate anaesthesiologists' perception of halitosis in patients: a randomised controlled trial. Eur J Anaesthesiol 2019;36(12):918-923.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6855315"
+        },
+        {
+          "label": "Kavakli AS, Enginar F, Arslan U, Ozdemir F. Thermochromic nail polish as a novel indicator to predict infraclavicular brachial plexus block success: a prospective cohort study. Eur J Anaesthesiol 2019;36(12):911-917.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31592901/"
+        },
+        {
+          "label": "Raj D, Williamson RM, Young D, Russell D. A simple epidural simulator: a blinded study assessing the 'feel' of loss of resistance in four fruits. Eur J Anaesthesiol 2013;30(7):405-408.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23749185/"
+        },
+        {
+          "label": "Pedersen TH, Meuli J, Plazikowski EJ, et al. Loss of resistance: a randomised controlled trial assessing four low-fidelity epidural puncture simulators. Eur J Anaesthesiol 2017;34(9):602-608.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28437262/"
+        },
+        {
+          "label": "European Journal of Anaesthesiology, contents of the December 2023 issue (vol 40, no 12).",
+          "url": "https://www.ovid.com/jnls/ejanaesthesiology/toc/2023/12000"
+        },
+        {
+          "label": "Olsen MH, Petersen PB, Møller K. (Re)animation of a stuffed plush bunny: a case report. Eur J Anaesthesiol 2023;40(12):946-950.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37909157/"
+        },
+        {
+          "label": "Giesinger K, Hamilton DF, et al. Black medicine: an observational study of doctors' coffee purchasing patterns at work. BMJ 2015;351:h6446.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4680933/"
+        },
+        {
+          "label": "Travis E, Woodhouse S, Tan R, Patel S, Donovan J, Brogan K. Operating theatre time, where does it all go? A prospective observational study. BMJ 2014;349:g7182.",
+          "url": "https://doi.org/10.1136/bmj.g7182"
+        },
+        {
+          "label": "Barends CRM, Absalom AR. Tied up in science: unknotting an old anaesthetic problem. BMJ 2013;347:f6735.",
+          "url": "https://doi.org/10.1136/bmj.f6735"
+        },
+        {
+          "label": "Laska A, et al. Chilling effects of ice lolly consumption after anaesthesia (Icesthesia): cluster randomised, single blind trial. BMJ 2026;395:e101491.",
+          "url": "https://doi.org/10.1136/bmj-2026-101491"
+        },
+        {
+          "label": "Correction: Chilling effects of ice lolly consumption after anaesthesia (Icesthesia). BMJ 2026;395:e101752.",
+          "url": "https://doi.org/10.1136/bmj-2026-101752"
+        },
+        {
+          "label": "Kaczorowski M, Kaczorowski J. Ice cream evoked headaches (ICE-H) study: randomised trial of accelerated versus cautious ice cream eating regimen. BMJ 2002;325:1445.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC139031"
+        },
+        {
+          "label": "Smith GCS, Pell JP. Parachute use to prevent death and major trauma related to gravitational challenge: systematic review of randomised controlled trials. BMJ 2003;327:1459.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC300808"
+        },
+        {
+          "label": "Yeh RW, Valsdottir LR, Yeh MW, et al. Parachute use to prevent death and major trauma when jumping from aircraft: randomized controlled trial. BMJ 2018;363:k5094.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6298200/"
+        },
+        {
+          "label": "Leibovici L. Effects of remote, retroactive intercessory prayer on outcomes in patients with bloodstream infection: randomised controlled trial. BMJ 2001;323:1450-1451.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC61047/"
+        },
+        {
+          "label": "Jørgensen KJ, Hróbjartsson A, Gøtzsche PC. Divine intervention? A Cochrane review on intercessory prayer gone beyond science and reason. J Negat Results Biomed 2009;8:7.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2728094/"
+        },
+        {
+          "label": "Gajendragadkar PR, et al. The survival time of chocolates on hospital wards: covert observational study. BMJ 2013;347:f7198.",
+          "url": "https://www.ndph.ox.ac.uk/publication/686534"
+        },
+        {
+          "label": "Rawlins L, Woollard M, Williams J, Hallam P. Effect of listening to Nellie the Elephant during CPR training on performance of chest compressions by lay people: randomised crossover trial. BMJ 2009;339:b4707.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792674/"
+        },
+        {
+          "label": "Fletcher C. First clinical use of penicillin. Br Med J (Clin Res Ed) 1984;289:1721-1723.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1444782"
+        },
+        {
+          "label": "Angelini GD, Izzat MB, Bryan AJ, West RR. How sensitive are cardiac surgeons' fingers? BMJ 1994;309:1685-1686.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2542666/"
+        },
+        {
+          "label": "Schmidt PJ, Leacock AG. Forgotten transfusion history: John Leacock of Barbados. BMJ 2002;325:1485-1487.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC139049"
+        },
+        {
+          "label": "Hoffenberg R. Christiaan Barnard: his first transplants and their impact on concepts of death. BMJ 2001;323:1478-1480.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1121917"
+        },
+        {
+          "label": "Süttő Z. How did Denise Darvall die? A contribution to the history of the first heart transplant. 2026.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12634396/"
+        },
+        {
+          "label": "Guly HR. Surgery and anaesthesia during the heroic age of Antarctic exploration (1895-1922). BMJ 2013;347:f7242. Quotes Alexander Macklin's diary, June 15, 1916 (Scott Polar Research Institute).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3898415/"
+        },
+        {
+          "label": "Extreme surgery. Harvard Medical School News.",
+          "url": "https://hms.harvard.edu/news/extreme-surgery"
+        },
+        {
+          "label": "Shackleton's Endurance expedition. Live Science.",
+          "url": "https://www.livescience.com/shackleton-endurance-expedition"
+        },
+        {
+          "label": "Rogozov V, Bermel N. Auto-appendectomy in the Antarctic: case report. BMJ 2009;339:b4965.",
+          "url": "https://doi.org/10.1136/bmj.b4965"
+        }
+      ]
+    },
+    {
       "type": "Episode",
       "label": "04",
       "title": "The First Cardiac Anesthesiologists",

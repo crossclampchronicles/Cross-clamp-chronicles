@@ -783,7 +783,10 @@ def render_episode(ep):
         det = f'<details><summary>Show notes, articles &amp; references</summary>{inner}</details>'
     _t = esc(ep.get("title", ""))
     title_html = f'<a href="{esc(ap_url)}" target="_blank" rel="noopener">{_t}</a>' if ap_url else _t
-    return (f'<article class="episode"><div class="badge2"><span class="k">{esc(ep.get("type",""))}</span>'
+    # publish_at (ISO time with offset): keep the card hidden until that moment
+    _pa = esc(ep.get("publish_at", ""))
+    gate = f' data-publish-at="{_pa}" style="display:none"' if _pa else ""
+    return (f'<article class="episode"{gate}><div class="badge2"><span class="k">{esc(ep.get("type",""))}</span>'
             f'<span class="v">{esc(ep.get("label",""))}</span></div><div class="ebody">'
             f'<h3>{title_html}</h3><p class="when">{esc(ep.get("date",""))}</p>'
             f'<p class="sum">{esc(ep.get("summary",""))}</p>{emb}<div class="acts">{"".join(acts)}</div>{det}</div></article>')
@@ -942,6 +945,19 @@ SCRIPT_LECTURES = """<script>
 })();
 </script>"""
 
+SCRIPT_PUBLISH_AT = """<script>
+(function(){
+  function show(){
+    document.querySelectorAll('.episode[data-publish-at]').forEach(function(el){
+      var wait = Date.parse(el.getAttribute('data-publish-at')) - Date.now();
+      if(!(wait > 0)){ el.style.display = ''; el.removeAttribute('data-publish-at'); }
+      else if(wait < 86400000){ setTimeout(show, wait + 500); }
+    });
+  }
+  show();
+})();
+</script>"""
+
 chron_inner = f'''<header class="banner">{SCENE}
   <div class="banner-in"><h1>Cross-Clamp<br>Chronicles</h1><p class="sub">A history podcast &amp; archive.</p></div>
 </header>
@@ -950,7 +966,8 @@ chron_inner = f'''<header class="banner">{SCENE}
   {subscribe_html}
   {APPLE_EMBED}
   {"".join(render_episode(e) for e in EPISODES)}
-</div>'''
+</div>
+{SCRIPT_PUBLISH_AT}'''
 
 (HERE / "index.html").write_text(
     shell(BRAND, f"Cardiothoracic anesthesia lectures and a history podcast, from {AUTHOR}.", landing_inner, "home"),
