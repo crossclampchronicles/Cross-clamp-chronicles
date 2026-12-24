@@ -579,6 +579,7 @@ CSS = CSS.replace("{{", "{").replace("}}", "}") + """
   .player{margin:4px 0 24px;}
   .player iframe{display:block;}
   .ep-player{margin:6px 0 12px;}
+  .ep-cover{display:block;width:100%;max-width:260px;height:auto;border-radius:14px;margin:4px 0 14px;}
   .episode{display:flex;gap:16px;border:1px solid var(--rule);border-radius:16px;
     background:rgba(255,255,255,.7);padding:18px 20px;margin-bottom:16px;}
   .episode .badge2{flex:none;width:54px;height:54px;border-radius:14px;display:flex;flex-direction:column;
@@ -786,10 +787,13 @@ def render_episode(ep):
     # publish_at (ISO time with offset): keep the card hidden until that moment
     _pa = esc(ep.get("publish_at", ""))
     gate = f' data-publish-at="{_pa}" style="display:none"' if _pa else ""
+    # image (optional): episode-specific cover shown on the card
+    _im = esc(ep.get("image", ""))
+    cover = f'<img class="ep-cover" src="{_im}" alt="{_t} cover art" loading="lazy">' if _im else ""
     return (f'<article class="episode"{gate}><div class="badge2"><span class="k">{esc(ep.get("type",""))}</span>'
             f'<span class="v">{esc(ep.get("label",""))}</span></div><div class="ebody">'
             f'<h3>{title_html}</h3><p class="when">{esc(ep.get("date",""))}</p>'
-            f'<p class="sum">{esc(ep.get("summary",""))}</p>{emb}<div class="acts">{"".join(acts)}</div>{det}</div></article>')
+            f'<p class="sum">{esc(ep.get("summary",""))}</p>{cover}{emb}<div class="acts">{"".join(acts)}</div>{det}</div></article>')
 
 _sb = dict(POD.get("subscribe", {}))
 if APPLE_URL and not _sb.get("apple"):
